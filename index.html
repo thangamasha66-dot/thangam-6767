@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thangam | Futuristic Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== BASE STYLES ===== */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#0a0a0a;color:#fff;scroll-behavior:smooth;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;border:none;outline:none;}
+section{padding:100px 20px;max-width:1200px;margin:0 auto;position:relative;}
+:root{--accent:#0ff;--accent2:#ff00ff;--glass:rgba(255,255,255,0.05);--glass-blur:15px;}
+
+/* ===== NAVIGATION ===== */
+header{position:fixed;top:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;z-index:100;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);}
+header h1{color:var(--accent);font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.8rem;}
+nav a{margin-left:1.5rem;font-weight:500;transition:0.3s;color:#fff;}
+nav a:hover{color:var(--accent2);}
+#darkToggle{margin-left:1.5rem;cursor:pointer;font-weight:600;}
+
+/* ===== HERO ===== */
+#hero{height:100vh;display:flex;justify-content:center;align-items:center;text-align:center;overflow:hidden;position:relative;}
+#hero h2{font-family:'Orbitron',sans-serif;font-size:3rem;margin-bottom:1rem;color:var(--accent);}
+#hero p{font-size:1.2rem;margin-bottom:2rem;color:#ccc;}
+.hero-card{background:var(--glass);backdrop-filter:blur(var(--glass-blur));padding:2rem 3rem;border-radius:25px;box-shadow:0 0 40px var(--accent);transition:transform 0.3s;}
+.hero-card:hover{transform:translateY(-10px);}
+canvas#heroCanvas{position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;}
+
+/* ===== ABOUT ===== */
+#about{display:flex;flex-wrap:wrap;align-items:center;gap:2rem;}
+#about img{width:300px;border-radius:20px;box-shadow:0 0 30px var(--accent);}
+#about .bio{flex:1;}
+#about .metrics{display:flex;gap:2rem;margin-top:1rem;justify-content:center;}
+.metric{background:var(--glass);padding:1rem 2rem;border-radius:15px;flex:1;text-align:center;box-shadow:0 0 20px var(--accent2);transition:transform 0.3s;}
+.metric:hover{transform:scale(1.05);}
+.metric h3{color:var(--accent);font-size:2rem;margin-bottom:0.5rem;}
+
+/* ===== SKILLS ===== */
+#skills{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;}
+.skill-bar{background:var(--glass);width:200px;height:25px;border-radius:15px;overflow:hidden;margin-bottom:1rem;position:relative;cursor:pointer;box-shadow:0 0 15px var(--accent);}
+.skill-bar span{position:absolute;left:0;top:0;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:15px;transition:width 1.5s;}
+.skill-bar label{position:absolute;left:10px;top:2px;font-weight:600;font-size:0.9rem;color:#fff;}
+
+/* ===== EXPERIENCE ===== */
+#experience{overflow-x:auto;white-space:nowrap;padding-bottom:2rem;}
+.exp-card{display:inline-block;background:var(--glass);backdrop-filter:blur(var(--glass-blur));width:300px;margin-right:1rem;padding:2rem;border-radius:20px;vertical-align:top;transition:transform 0.3s, box-shadow 0.3s;box-shadow:0 0 20px var(--accent);}
+.exp-card:hover{transform:scale(1.05);box-shadow:0 0 40px var(--accent2);}
+.exp-card h3{color:var(--accent);}
+.exp-card p{color:#ccc;margin-top:0.5rem;}
+
+/* ===== PROJECTS ===== */
+#projects .projects-grid{display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;}
+.project-card{background:var(--glass);padding:1rem;border-radius:20px;width:280px;perspective:1000px;transition:transform 0.3s, box-shadow 0.3s;box-shadow:0 0 15px var(--accent);}
+.project-card img{width:100%;border-radius:15px;margin-bottom:1rem;}
+.project-card h3{color:var(--accent);}
+.project-card p{color:#ccc;}
+.project-card:hover{transform:rotateY(10deg) rotateX(5deg) translateZ(10px);box-shadow:0 0 40px var(--accent2);}
+
+/* ===== CONTACT ===== */
+#contact{text-align:center;}
+#contact a{color:var(--accent2);font-weight:600;display:inline-block;margin:0.5rem;transition:0.3s;}
+#contact a:hover{transform:translateY(-3px);}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:2rem;background:#0a0a0a;color:#ccc;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  #about{flex-direction:column;text-align:center;}
+  #experience{overflow-x:auto;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header>
+<h1>Thangam</h1>
+<nav>
+<a href="#hero">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+<span id="darkToggle">🌙</span>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-card">
+<h2>Thangam</h2>
+<p>Frontend Developer & UI Designer — Futuristic, interactive web experiences.</p>
+<button onclick="window.location='#contact'">Contact Me</button>
+</div>
+<canvas id="heroCanvas"></canvas>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<img src="https://via.placeholder.com/300" alt="Thangam">
+<div class="bio">
+<h2>About Me</h2>
+<p>Hello! I'm Thangam, a futuristic frontend developer creating neon-lit, interactive web apps with modern design and advanced JavaScript effects.</p>
+<div class="metrics">
+<div class="metric"><h3 id="expCounter">0</h3><p>Years Experience</p></div>
+<div class="metric"><h3 id="projCounter">0</h3><p>Projects Completed</p></div>
+<div class="metric"><h3 id="clientCounter">0</h3><p>Happy Clients</p></div>
+</div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+<div class="skill-bar" data-skill="HTML & CSS" data-percent="95"><span></span><label>HTML & CSS</label></div>
+<div class="skill-bar" data-skill="JavaScript" data-percent="90"><span></span><label>JavaScript</label></div>
+<div class="skill-bar" data-skill="React" data-percent="85"><span></span><label>React</label></div>
+<div class="skill-bar" data-skill="UI/UX Design" data-percent="80"><span></span><label>UI/UX Design</label></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+<h2>Experience</h2>
+<div class="exp-card">
+<h3>Frontend Developer | Company A</h3>
+<p>Jan 2022 - Present</p>
+<p>Building neon-inspired responsive web apps using React and advanced JS animations.</p>
+</div>
+<div class="exp-card">
+<h3>UI Designer | Company B</h3>
+<p>Jun 2020 - Dec 2021</p>
+<p>Designed futuristic UI/UX with interactive animations for web and mobile apps.</p>
+</div>
+<div class="exp-card">
+<h3>BSc Computer Science</h3>
+<p>2017 - 2020</p>
+<p>Graduated with distinction focusing on frontend development and interactive web design.</p>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects-grid">
+<div class="project-card">
+<img src="https://via.placeholder.com/280x150" alt="Project 1">
+<h3>Neon Dashboard</h3>
+<p>Interactive dashboard with futuristic neon UI and dynamic JS charts.</p>
+</div>
+<div class="project-card">
+<img src="https://via.placeholder.com/280x150" alt="Project 2">
+<h3>Futuristic Portfolio</h3>
+<p>Portfolio website with particle effects, tilt cards, and glowing UI elements.</p>
+</div>
+<div class="project-card">
+<img src="https://via.placeholder.com/280x150" alt="Project 3">
+<h3>Animation Lab</h3>
+<p>Playground for testing JS/CSS animations and interactive web experiments.</p>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Me</h2>
+<p>Email: <a href="mailto:thangam@example.com">thangam@example.com</a></p>
+<p>LinkedIn: <a href="https://linkedin.com" target="_blank">linkedin.com/in/thangam</a></p>
+<p>GitHub: <a href="https://github.com" target="_blank">github.com/thangam</a></p>
+</section>
+
+<footer>&copy; 2026 Thangam. All rights reserved.</footer>
+
+<script>
+// ===== HERO PARTICLES =====
+const canvas=document.getElementById('heroCanvas');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+const particles=[];
+for(let i=0;i<100;i++){
+  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,dx:(Math.random()-0.5)*0.8,dy:(Math.random()-0.5)*0.8});
+}
+function animateParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(0,255,255,0.7)';
+    ctx.fill();
+    p.x+=p.dx; p.y+=p.dy;
+    if(p.x<0||p.x>canvas.width)p.dx*=-1;
+    if(p.y<0||p.y>canvas.height)p.dy*=-1;
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+window.addEventListener('resize',()=>{canvas.width=window.innerWidth;canvas.height=window.innerHeight;});
+
+// ===== SKILL BARS =====
+const skillBars=document.querySelectorAll('.skill-bar');
+const skillObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const span=entry.target.querySelector('span');
+      span.style.width=entry.target.getAttribute('data-percent')+'%';
+    }
+  });
+},{threshold:0.5});
+skillBars.forEach(bar=>skillObserver.observe(bar));
+
+// ===== METRIC COUNTERS =====
+function animateCounter(id,target){
+  let count=0;
+  const el=document.getElementById(id);
+  const step=Math.ceil(target/100);
+  const interval=setInterval(()=>{
+    count+=step;
+    if(count>=target){count=target;clearInterval(interval);}
+    el.textContent=count;
+  },20);
+}
+const counters={expCounter:5,projCounter:24,clientCounter:12};
+window.addEventListener('scroll',()=>{
+  const about=document.getElementById('about');
+  const rect=about.getBoundingClientRect();
+  if(rect.top<window.innerHeight){
+    for(const id in counters) animateCounter(id,counters[id]);
+  }
+},{once:true});
+
+// ===== DARK MODE =====
+const darkToggle=document.getElementById('darkToggle');
+darkToggle.addEventListener('click',()=>{
+  if(document.body.style.background==='rgb(10, 10, 10)'){
+    document.body.style.background='#f9f9f9';
+    document.body.style.color='#111';
+  }else{
+    document.body.style.background='#0a0a0a';
+    document.body.style.color='#fff';
+  }
+});
+</script>
+</body>
+</html>
